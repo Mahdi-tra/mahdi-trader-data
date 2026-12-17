@@ -1,0 +1,24 @@
+name: Test TSETMC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test connection
+        run: |
+          python - <<'PY'
+          import urllib.request
+          url = "https://cdn.tsetmc.com/api/Instrument/GetInstrumentSearch/%D9%81%D9%88%D9%84%D8%A7%D8%AF"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  data = r.read().decode("utf-8")
+                  print("TSETMC CONNECTION OK")
+                  print(data[:2000])
+          except Exception as e:
+              print("CONNECTION FAILED:", str(e))
+              raise
+          PY
